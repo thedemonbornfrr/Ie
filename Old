@@ -1,0 +1,646 @@
+wait(1)
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local Workspace = game:GetService("Workspace")
+local StarterGui = game:GetService("StarterGui")
+
+local player = Players.LocalPlayer
+
+local BRAINROT_DATABASE = {
+    ["Garama and Madundung"] = {rarity = "Secret", earn = 50000000},
+    ["Nuclearo Dinossauro"] = {rarity = "Secret", earn = 15000000},
+    ["La Grande Combinasion"] = {rarity = "Secret", earn = 10000000},
+    ["Chicleteira Bicicleteira"] = {rarity = "Secret", earn = 3500000},
+    ["Pot Hotspot"] = {rarity = "Secret Lucky", earn = 2500000},
+    ["Graipuss Medussi"] = {rarity = "Secret", earn = 1000000},
+    ["Las Vaquitas Saturnitas"] = {rarity = "Secret", earn = 750000},
+    ["Las Tralaleritas"] = {rarity = "Secret", earn = 650000},
+    ["Los Tralaleritos"] = {rarity = "Secret", earn = 500000},
+    ["Tortuginni Dragonfruitini"] = {rarity = "Secret Lucky", earn = 350000},
+    ["Chimpanzini Spiderini"] = {rarity = "Secret", earn = 325000},
+    ["La Vacca Staturno Saturnita"] = {rarity = "Secret", earn = 250000},
+    ["Piccione Macchina"] = {rarity = "Brainrot God", earn = 225000},
+    ["Ballerino Lololo"] = {rarity = "Brainrot God", earn = 200000},
+    ["Trenostruzzo Turbo 3000"] = {rarity = "Brainrot God", earn = 150000},
+    ["Orcalero Orcala"] = {rarity = "Brainrot God Lucky", earn = 100000},
+    ["Odin Din Din Dun"] = {rarity = "Brainrot God", earn = 75000},
+    ["Statutino Libertino"] = {rarity = "Brainrot God", earn = 75000},
+    ["Espresso Signora"] = {rarity = "Brainrot God", earn = 70000},
+    ["Trigoligre Frutonni"] = {rarity = "Brainrot God Lucky", earn = 60000},
+    ["Los Crocodillitos"] = {rarity = "Brainrot God", earn = 55000},
+    ["Matteo"] = {rarity = "Brainrot God", earn = 50000},
+    ["Tralalero Tralala"] = {rarity = "Brainrot God", earn = 50000},
+    ["Gattatino Nyanino"] = {rarity = "Brainrot God", earn = 35000},
+    ["Girafa Celestre"] = {rarity = "Brainrot God", earn = 20000},
+    ["Coco Elefanto"] = {rarity = "Brainrot God", earn = 10000},
+    ["Gorillo Watermelondrillo"] = {rarity = "Mythic", earn = 8000},
+    ["Cavallo Virtuso"] = {rarity = "Mythic", earn = 7500},
+    ["Tigrilini Watermelini"] = {rarity = "Mythic Lucky", earn = 6500},
+    ["Zibra Zubra Zibralini"] = {rarity = "Mythic Lucky", earn = 6000},
+    ["Bombombini Gusini"] = {rarity = "Mythic", earn = 5000},
+    ["Spioniro Golubiro"] = {rarity = "Mythic Lucky", earn = 3500},
+    ["Bombardiro Crocodilo"] = {rarity = "Mythic", earn = 2500},
+    ["Rhino Toasterino"] = {rarity = "Mythic", earn = 2100},
+    ["Orangutini Ananassini"] = {rarity = "Mythic", earn = 1700},
+    ["Frigo Camelo"] = {rarity = "Mythic", earn = 1400},
+    ["Pandaccini Bananini"] = {rarity = "Legendary", earn = 1200},
+    ["Strawberelli Flamingelli"] = {rarity = "Legendary", earn = 1100},
+    ["Blueberrini Octopusini"] = {rarity = "Legendary", earn = 1000},
+    ["Glorbo Fruttodrillo"] = {rarity = "Legendary", earn = 750},
+    ["Lionel Cactuseli"] = {rarity = "Legendary", earn = 650},
+    ["Chef Crabracadabra"] = {rarity = "Legendary", earn = 600},
+    ["Ballerina Cappuccina"] = {rarity = "Legendary", earn = 500},
+    ["Chimpazini Bananini"] = {rarity = "Legendary", earn = 300},
+    ["Burbaloni Loliloli"] = {rarity = "Legendary", earn = 200},
+    ["Salamino Penguino"] = {rarity = "Epic", earn = 250},
+    ["Avocadini Guffo"] = {rarity = "Epic", earn = 225},
+    ["Brri Brri Bicus Dicus Bombicus"] = {rarity = "Epic", earn = 175},
+    ["Perochello Lemonchello"] = {rarity = "Epic", earn = 160},
+    ["Bananita Dolphinita"] = {rarity = "Epic", earn = 150},
+    ["Bambini Crostini"] = {rarity = "Epic", earn = 130},
+    ["Trulimero Trulicina"] = {rarity = "Epic", earn = 125},
+    ["Brr Brr Patapim"] = {rarity = "Epic", earn = 100},
+    ["Cappuccino Assassino"] = {rarity = "Epic", earn = 75},
+    ["Tric Trac Baraboom"] = {rarity = "Rare", earn = 65},
+    ["Ta Ta Ta Ta Sahur"] = {rarity = "Rare", earn = 55},
+    ["Cacto Hipopotamo"] = {rarity = "Rare", earn = 50},
+    ["Boneca Ambalabu"] = {rarity = "Rare", earn = 40},
+    ["Bandito Bobritto"] = {rarity = "Rare", earn = 35},
+    ["Gangster Footera"] = {rarity = "Rare", earn = 30},
+    ["Tung Tung Tung Sahur"] = {rarity = "Rare", earn = 25},
+    ["Trippi Troppi"] = {rarity = "Rare", earn = 15},
+    ["Pipi Kiwi"] = {rarity = "Common", earn = 13},
+    ["Svinina Bombardino"] = {rarity = "Common", earn = 10},
+    ["Talpa Di Fero"] = {rarity = "Common", earn = 9},
+    ["FluriFlura"] = {rarity = "Common", earn = 7},
+    ["Tim Cheese"] = {rarity = "Common", earn = 5},
+    ["Lirili Larila"] = {rarity = "Common", earn = 3},
+    ["Noobini Pizzanini"] = {rarity = "Common", earn = 1},
+}
+
+local settings = {
+    detectBrainrots = false,
+    baseESP = false
+}
+
+local detectionConnection = nil
+local baseESPConnection = nil
+local brainrotDisplayLabel = nil
+local baseESPLabels = {}
+local highlightedBrainrots = {}
+local brainrotBillboards = {}
+
+local function formatNumber(num)
+    if num >= 1000000000 then
+        return string.format("$%.1fB", num / 1000000000)
+    elseif num >= 1000000 then
+        return string.format("$%.1fM", num / 1000000)
+    elseif num >= 1000 then
+        return string.format("$%.1fk", num / 1000)
+    else
+        return "$" .. tostring(num)
+    end
+end
+
+local function showNotification(text)
+    StarterGui:SetCore("SendNotification", {
+        Title = "Moonware 🌙";
+        Text = text;
+        Duration = 3;
+    })
+end
+
+local function clearHighlights()
+    for _, highlight in pairs(highlightedBrainrots) do
+        if highlight and highlight.Parent then
+            highlight:Destroy()
+        end
+    end
+    highlightedBrainrots = {}
+    
+    for _, billboard in pairs(brainrotBillboards) do
+        if billboard and billboard.Parent then
+            billboard:Destroy()
+        end
+    end
+    brainrotBillboards = {}
+end
+
+local function clearBaseESP()
+    for _, label in pairs(baseESPLabels) do
+        if label and label.Parent then
+            label:Destroy()
+        end
+    end
+    baseESPLabels = {}
+end
+
+local function createBrainrotLabel(brainrotModel, brainrotName, earning)
+    for _, child in pairs(brainrotModel:GetChildren()) do
+        if child:IsA("BillboardGui") and child.Name == "MoonwareBrainrotLabel" then
+            child:Destroy()
+        end
+    end
+    
+    local billboardGui = Instance.new("BillboardGui")
+    billboardGui.Name = "MoonwareBrainrotLabel"
+    billboardGui.Size = UDim2.new(0, 200, 0, 50)
+    billboardGui.StudsOffset = Vector3.new(0, 3, 0)
+    billboardGui.AlwaysOnTop = true
+    billboardGui.Parent = brainrotModel
+    
+    local nameLabel = Instance.new("TextLabel")
+    nameLabel.Size = UDim2.new(1, 0, 0.5, 0)
+    nameLabel.Position = UDim2.new(0, 0, 0, 0)
+    nameLabel.BackgroundTransparency = 1
+    nameLabel.Text = brainrotName
+    nameLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    nameLabel.TextSize = 16
+    nameLabel.Font = Enum.Font.GothamBold
+    nameLabel.TextStrokeTransparency = 0.5
+    nameLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+    nameLabel.Parent = billboardGui
+    
+    local earningLabel = Instance.new("TextLabel")
+    earningLabel.Size = UDim2.new(1, 0, 0.5, 0)
+    earningLabel.Position = UDim2.new(0, 0, 0.5, 0)
+    earningLabel.BackgroundTransparency = 1
+    earningLabel.Text = formatNumber(earning) .. "/s"
+    earningLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+    earningLabel.TextSize = 18
+    earningLabel.Font = Enum.Font.GothamBold
+    earningLabel.TextStrokeTransparency = 0.5
+    earningLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+    earningLabel.Parent = billboardGui
+    
+    table.insert(brainrotBillboards, billboardGui)
+    return billboardGui
+end
+
+local function highlightBrainrot(brainrotModel, rarity)
+    for _, child in pairs(brainrotModel:GetChildren()) do
+        if child:IsA("Highlight") then
+            child:Destroy()
+        end
+    end
+    
+    local highlight = Instance.new("Highlight")
+    highlight.Name = "MoonwareHighlight"
+    highlight.Adornee = brainrotModel
+    highlight.FillTransparency = 0.5
+    highlight.OutlineTransparency = 0
+    
+    if rarity == "Secret" then
+        highlight.FillColor = Color3.fromRGB(255, 0, 255)
+        highlight.OutlineColor = Color3.fromRGB(255, 0, 255)
+    elseif rarity == "Secret Lucky" then
+        highlight.FillColor = Color3.fromRGB(0, 255, 255)
+        highlight.OutlineColor = Color3.fromRGB(0, 255, 255)
+    elseif rarity == "Brainrot God" then
+        highlight.FillColor = Color3.fromRGB(255, 215, 0)
+        highlight.OutlineColor = Color3.fromRGB(255, 215, 0)
+    elseif rarity == "Brainrot God Lucky" then
+        highlight.FillColor = Color3.fromRGB(255, 165, 0)
+        highlight.OutlineColor = Color3.fromRGB(255, 165, 0)
+    elseif rarity == "Mythic" then
+        highlight.FillColor = Color3.fromRGB(255, 0, 0)
+        highlight.OutlineColor = Color3.fromRGB(255, 0, 0)
+    elseif rarity == "Mythic Lucky" then
+        highlight.FillColor = Color3.fromRGB(255, 100, 100)
+        highlight.OutlineColor = Color3.fromRGB(255, 100, 100)
+    elseif rarity == "Legendary" then
+        highlight.FillColor = Color3.fromRGB(150, 0, 255)
+        highlight.OutlineColor = Color3.fromRGB(150, 0, 255)
+    elseif rarity == "Epic" then
+        highlight.FillColor = Color3.fromRGB(0, 150, 255)
+        highlight.OutlineColor = Color3.fromRGB(0, 150, 255)
+    elseif rarity == "Rare" then
+        highlight.FillColor = Color3.fromRGB(0, 255, 0)
+        highlight.OutlineColor = Color3.fromRGB(0, 255, 0)
+    else
+        highlight.FillColor = Color3.fromRGB(200, 200, 200)
+        highlight.OutlineColor = Color3.fromRGB(200, 200, 200)
+    end
+    
+    highlight.Parent = brainrotModel
+    table.insert(highlightedBrainrots, highlight)
+    return highlight
+end
+
+local function findBestBrainrotInWorkspace()
+    local bestBrainrot = nil
+    local bestEarning = 0
+    local bestDistance = math.huge
+    
+    local plots = Workspace:FindFirstChild("Plots")
+    if not plots then return nil end
+    
+    for _, base in pairs(plots:GetChildren()) do
+        for _, obj in pairs(base:GetDescendants()) do
+            if obj:IsA("Model") then
+                local objName = obj.Name
+                
+                for brainrotName, data in pairs(BRAINROT_DATABASE) do
+                    if objName == brainrotName then
+                        local character = player.Character
+                        if character and character:FindFirstChild("HumanoidRootPart") then
+                            local targetPos = nil
+                            
+                            if obj:FindFirstChild("HumanoidRootPart") then
+                                targetPos = obj.HumanoidRootPart.Position
+                            elseif obj.PrimaryPart then
+                                targetPos = obj.PrimaryPart.Position
+                            else
+                                local anyPart = obj:FindFirstChildWhichIsA("BasePart", true)
+                                if anyPart then
+                                    targetPos = anyPart.Position
+                                end
+                            end
+                            
+                            if targetPos then
+                                local distance = (character.HumanoidRootPart.Position - targetPos).Magnitude
+                                
+                                -- Only track the best, don't highlight yet
+                                if data.earn > bestEarning or (data.earn == bestEarning and distance < bestDistance) then
+                                    bestBrainrot = {
+                                        name = brainrotName,
+                                        earning = data.earn,
+                                        rarity = data.rarity,
+                                        distance = distance,
+                                        position = targetPos,
+                                        object = obj
+                                    }
+                                    bestEarning = data.earn
+                                    if data.earn > bestEarning then
+                                        bestDistance = math.huge
+                                    end
+                                    bestDistance = distance
+                                end
+                            end
+                        end
+                        break
+                    end
+                end
+            end
+        end
+    end
+    
+    -- Now highlight only the best brainrot
+    if bestBrainrot then
+        highlightBrainrot(bestBrainrot.object, bestBrainrot.rarity)
+        createBrainrotLabel(bestBrainrot.object, bestBrainrot.name, bestBrainrot.earning)
+    end
+    
+    return bestBrainrot
+end
+
+local function updateBrainrotDisplay()
+    if not settings.detectBrainrots or not brainrotDisplayLabel then return end
+    
+    clearHighlights()
+    
+    local bestBrainrot = findBestBrainrotInWorkspace()
+    
+    if bestBrainrot then
+        local formattedDistance = string.format("%.0f", bestBrainrot.distance)
+        local formattedEarning = formatNumber(bestBrainrot.earning)
+        
+        brainrotDisplayLabel.Text = string.format("%s  |  %s/s  |  %s studs", 
+            bestBrainrot.name, 
+            formattedEarning,
+            formattedDistance
+        )
+        brainrotDisplayLabel.TextColor3 = Color3.fromRGB(255, 215, 0)
+    else
+        brainrotDisplayLabel.Text = "No brainrots detected nearby"
+        brainrotDisplayLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+    end
+end
+
+local function startBrainrotDetection()
+    if detectionConnection then
+        detectionConnection:Disconnect()
+    end
+    
+    detectionConnection = RunService.Heartbeat:Connect(function()
+        updateBrainrotDisplay()
+    end)
+    
+    showNotification("Brainrot detection enabled!")
+end
+
+local function stopBrainrotDetection()
+    if detectionConnection then
+        detectionConnection:Disconnect()
+        detectionConnection = nil
+    end
+    
+    clearHighlights()
+    
+    if brainrotDisplayLabel then
+        brainrotDisplayLabel.Text = "Detection disabled"
+        brainrotDisplayLabel.TextColor3 = Color3.fromRGB(150, 150, 150)
+    end
+    
+    showNotification("Brainrot detection disabled!")
+end
+
+local function createBaseESPLabel(basePart, timerText)
+    for _, child in pairs(basePart:GetChildren()) do
+        if child:IsA("BillboardGui") and child.Name == "MoonwareBaseESP" then
+            child:Destroy()
+        end
+    end
+    
+    local billboardGui = Instance.new("BillboardGui")
+    billboardGui.Name = "MoonwareBaseESP"
+    billboardGui.Size = UDim2.new(0, 200, 0, 50)
+    billboardGui.StudsOffset = Vector3.new(0, 8, 0)
+    billboardGui.AlwaysOnTop = true
+    billboardGui.Parent = basePart
+    
+    local statusLabel = Instance.new("TextLabel")
+    statusLabel.Size = UDim2.new(1, 0, 1, 0)
+    statusLabel.BackgroundTransparency = 1
+    statusLabel.Text = "Locked: " .. timerText
+    statusLabel.TextColor3 = Color3.fromRGB(255, 0, 0)
+    statusLabel.TextSize = 18
+    statusLabel.Font = Enum.Font.GothamBold
+    statusLabel.TextStrokeTransparency = 0.5
+    statusLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+    statusLabel.Parent = billboardGui
+    
+    table.insert(baseESPLabels, billboardGui)
+    return billboardGui
+end
+
+local function updateBaseESP()
+    if not settings.baseESP then return end
+    
+    clearBaseESP()
+    
+    local plots = Workspace:FindFirstChild("Plots")
+    if not plots then return end
+    
+    for _, base in pairs(plots:GetChildren()) do
+        if base:IsA("Model") then
+            local purchases = base:FindFirstChild("Purchases")
+            if purchases then
+                local plotBlock = purchases:FindFirstChild("PlotBlock")
+                if plotBlock then
+                    local main = plotBlock:FindFirstChild("Main")
+                    if main and main:IsA("BasePart") then
+                        local billboardGui = main:FindFirstChild("BillboardGui")
+                        if billboardGui then
+                            local remainingTime = billboardGui:FindFirstChild("RemainingTime")
+                            if remainingTime and remainingTime:IsA("TextLabel") then
+                                local timerText = remainingTime.Text
+                                
+                                -- Always show locked with timer
+                                if timerText and timerText ~= "" then
+                                    createBaseESPLabel(main, timerText)
+                                else
+                                    createBaseESPLabel(main, "0:00:00")
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+end
+
+local function startBaseESP()
+    if baseESPConnection then
+        baseESPConnection:Disconnect()
+    end
+    
+    baseESPConnection = RunService.Heartbeat:Connect(function()
+        updateBaseESP()
+    end)
+    
+    showNotification("Base ESP enabled!")
+end
+
+local function stopBaseESP()
+    if baseESPConnection then
+        baseESPConnection:Disconnect()
+        baseESPConnection = nil
+    end
+    
+    clearBaseESP()
+    
+    showNotification("Base ESP disabled!")
+end
+
+local function createCustomUI()
+    local screenGui = Instance.new("ScreenGui")
+    screenGui.Name = "MoonwareUI"
+    screenGui.Parent = player:WaitForChild("PlayerGui")
+    screenGui.ResetOnSpawn = false
+    screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    
+    local mainFrame = Instance.new("Frame")
+    mainFrame.Size = UDim2.new(0, 400, 0, 220)
+    mainFrame.Position = UDim2.new(0.5, -200, 0.5, -110)
+    mainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+    mainFrame.BorderSizePixel = 0
+    mainFrame.Parent = screenGui
+    mainFrame.Active = true
+    mainFrame.Draggable = true
+    
+    local mainCorner = Instance.new("UICorner")
+    mainCorner.CornerRadius = UDim.new(0, 12)
+    mainCorner.Parent = mainFrame
+    
+    local mainStroke = Instance.new("UIStroke")
+    mainStroke.Color = Color3.fromRGB(255, 215, 0)
+    mainStroke.Thickness = 2
+    mainStroke.Parent = mainFrame
+    
+    local header = Instance.new("Frame")
+    header.Size = UDim2.new(1, 0, 0, 50)
+    header.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+    header.BorderSizePixel = 0
+    header.Parent = mainFrame
+    
+    local headerCorner = Instance.new("UICorner")
+    headerCorner.CornerRadius = UDim.new(0, 12)
+    headerCorner.Parent = header
+    
+    local title = Instance.new("TextLabel")
+    title.Size = UDim2.new(0, 200, 0, 30)
+    title.Position = UDim2.new(0, 15, 0, 5)
+    title.BackgroundTransparency = 1
+    title.Text = "Moonware 🌙"
+    title.TextColor3 = Color3.fromRGB(255, 255, 255)
+    title.TextSize = 22
+    title.Font = Enum.Font.GothamBlack
+    title.TextXAlignment = Enum.TextXAlignment.Left
+    title.Parent = header
+    
+    local subtitle = Instance.new("TextLabel")
+    subtitle.Size = UDim2.new(0, 200, 0, 15)
+    subtitle.Position = UDim2.new(0, 15, 0, 32)
+    subtitle.BackgroundTransparency = 1
+    subtitle.Text = "-made by Xyno"
+    subtitle.TextColor3 = Color3.fromRGB(200, 200, 200)
+    subtitle.TextSize = 12
+    subtitle.Font = Enum.Font.Gotham
+    subtitle.TextXAlignment = Enum.TextXAlignment.Left
+    subtitle.Parent = header
+    
+    local closeButton = Instance.new("TextButton")
+    closeButton.Size = UDim2.new(0, 30, 0, 30)
+    closeButton.Position = UDim2.new(1, -40, 0, 10)
+    closeButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+    closeButton.Text = "X"
+    closeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    closeButton.TextSize = 18
+    closeButton.Font = Enum.Font.GothamBold
+    closeButton.Parent = header
+    
+    local closeCorner = Instance.new("UICorner")
+    closeCorner.CornerRadius = UDim.new(0, 6)
+    closeCorner.Parent = closeButton
+    
+    closeButton.MouseButton1Click:Connect(function()
+        screenGui:Destroy()
+        if detectionConnection then
+            detectionConnection:Disconnect()
+        end
+    end)
+    
+    local tabFrame = Instance.new("Frame")
+    tabFrame.Size = UDim2.new(1, -20, 0, 35)
+    tabFrame.Position = UDim2.new(0, 10, 0, 60)
+    tabFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+    tabFrame.BorderSizePixel = 0
+    tabFrame.Parent = mainFrame
+    
+    local tabCorner = Instance.new("UICorner")
+    tabCorner.CornerRadius = UDim.new(0, 8)
+    tabCorner.Parent = tabFrame
+    
+    local visualsTab = Instance.new("TextButton")
+    visualsTab.Size = UDim2.new(0, 90, 0, 25)
+    visualsTab.Position = UDim2.new(0, 5, 0, 5)
+    visualsTab.BackgroundColor3 = Color3.fromRGB(255, 215, 0)
+    visualsTab.Text = "Visuals"
+    visualsTab.TextColor3 = Color3.fromRGB(0, 0, 0)
+    visualsTab.TextSize = 14
+    visualsTab.Font = Enum.Font.GothamBold
+    visualsTab.Parent = tabFrame
+    
+    local visualsCorner = Instance.new("UICorner")
+    visualsCorner.CornerRadius = UDim.new(0, 6)
+    visualsCorner.Parent = visualsTab
+    
+    local contentFrame = Instance.new("Frame")
+    contentFrame.Size = UDim2.new(1, -20, 0, 105)
+    contentFrame.Position = UDim2.new(0, 10, 0, 105)
+    contentFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+    contentFrame.BorderSizePixel = 0
+    contentFrame.Parent = mainFrame
+    
+    local contentCorner = Instance.new("UICorner")
+    contentCorner.CornerRadius = UDim.new(0, 8)
+    contentCorner.Parent = contentFrame
+    
+    -- Brainrot ESP Toggle
+    local brainrotToggleLabel = Instance.new("TextLabel")
+    brainrotToggleLabel.Size = UDim2.new(0.7, 0, 0, 25)
+    brainrotToggleLabel.Position = UDim2.new(0, 10, 0, 10)
+    brainrotToggleLabel.BackgroundTransparency = 1
+    brainrotToggleLabel.Text = "See best brainrot"
+    brainrotToggleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    brainrotToggleLabel.TextSize = 14
+    brainrotToggleLabel.Font = Enum.Font.GothamBold
+    brainrotToggleLabel.TextXAlignment = Enum.TextXAlignment.Left
+    brainrotToggleLabel.Parent = contentFrame
+    
+    local brainrotToggleButton = Instance.new("TextButton")
+    brainrotToggleButton.Size = UDim2.new(0, 60, 0, 25)
+    brainrotToggleButton.Position = UDim2.new(1, -70, 0, 10)
+    brainrotToggleButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+    brainrotToggleButton.Text = "OFF"
+    brainrotToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    brainrotToggleButton.TextSize = 12
+    brainrotToggleButton.Font = Enum.Font.GothamBold
+    brainrotToggleButton.Parent = contentFrame
+    
+    local brainrotToggleCorner = Instance.new("UICorner")
+    brainrotToggleCorner.CornerRadius = UDim.new(0, 6)
+    brainrotToggleCorner.Parent = brainrotToggleButton
+    
+    brainrotDisplayLabel = Instance.new("TextLabel")
+    brainrotDisplayLabel.Size = UDim2.new(1, -20, 0, 20)
+    brainrotDisplayLabel.Position = UDim2.new(0, 10, 0, 40)
+    brainrotDisplayLabel.BackgroundTransparency = 1
+    brainrotDisplayLabel.Text = "Detection disabled"
+    brainrotDisplayLabel.TextColor3 = Color3.fromRGB(150, 150, 150)
+    brainrotDisplayLabel.TextSize = 13
+    brainrotDisplayLabel.Font = Enum.Font.GothamBold
+    brainrotDisplayLabel.TextXAlignment = Enum.TextXAlignment.Center
+    brainrotDisplayLabel.Parent = contentFrame
+    
+    -- Base ESP Toggle
+    local baseESPToggleLabel = Instance.new("TextLabel")
+    baseESPToggleLabel.Size = UDim2.new(0.7, 0, 0, 25)
+    baseESPToggleLabel.Position = UDim2.new(0, 10, 0, 70)
+    baseESPToggleLabel.BackgroundTransparency = 1
+    baseESPToggleLabel.Text = "Base ESP"
+    baseESPToggleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    baseESPToggleLabel.TextSize = 14
+    baseESPToggleLabel.Font = Enum.Font.GothamBold
+    baseESPToggleLabel.TextXAlignment = Enum.TextXAlignment.Left
+    baseESPToggleLabel.Parent = contentFrame
+    
+    local baseESPToggleButton = Instance.new("TextButton")
+    baseESPToggleButton.Size = UDim2.new(0, 60, 0, 25)
+    baseESPToggleButton.Position = UDim2.new(1, -70, 0, 70)
+    baseESPToggleButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+    baseESPToggleButton.Text = "OFF"
+    baseESPToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    baseESPToggleButton.TextSize = 12
+    baseESPToggleButton.Font = Enum.Font.GothamBold
+    baseESPToggleButton.Parent = contentFrame
+    
+    local baseESPToggleCorner = Instance.new("UICorner")
+    baseESPToggleCorner.CornerRadius = UDim.new(0, 6)
+    baseESPToggleCorner.Parent = baseESPToggleButton
+    
+    brainrotToggleButton.MouseButton1Click:Connect(function()
+        settings.detectBrainrots = not settings.detectBrainrots
+        
+        if settings.detectBrainrots then
+            brainrotToggleButton.Text = "ON"
+            brainrotToggleButton.BackgroundColor3 = Color3.fromRGB(50, 200, 50)
+            startBrainrotDetection()
+        else
+            brainrotToggleButton.Text = "OFF"
+            brainrotToggleButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+            stopBrainrotDetection()
+        end
+    end)
+    
+    baseESPToggleButton.MouseButton1Click:Connect(function()
+        settings.baseESP = not settings.baseESP
+        
+        if settings.baseESP then
+            baseESPToggleButton.Text = "ON"
+            baseESPToggleButton.BackgroundColor3 = Color3.fromRGB(50, 200, 50)
+            startBaseESP()
+        else
+            baseESPToggleButton.Text = "OFF"
+            baseESPToggleButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+            stopBaseESP()
+        end
+    end)
+    
+    showNotification("Moonware loaded successfully!")
+end
+
+createCustomUI()
